@@ -1,4 +1,4 @@
-local fadespeed = 7.5
+
 
 -- KEYS
 
