@@ -1,33 +1,107 @@
 # Cathead Engine
-**Cathead Engine** is a framework, that is based on LÖVE. You can create your own games, using Lua, physics, Spriter animation support, .ini & .json support, etc. It works on Windows, macOS, Linux, Android, iOS.
-## Building CE on Windows
-To build Cathead Engine project, install
-* Cathead Engine build
-* [LÖVE](https://github.com/love2d/love) build (version 11.5)
-1) Download LÖVE source from official [LÖVE](https://github.com/love2d/love) link, build it, following the instructions on [Love2D Wiki](https://love2d.org/wiki/Building_L%C3%96VE).
-<a id="step-2"></a>
-2) Prepare files in the separate folder. You can download all files into the folder, or leave them in zip folder.
-- [modules](modules/) - modules folder with all necessary libraries
-- [conf.lua](conf.lua) - configuration .lua file
-- [main.lua](main.lua) - main .lua file, all engine's bundles
-- [icon.ico](icon.ico) - program's icon
-3) You can modify [conf.lua](conf.lua) to change window's width, height, title, icon path, etc. But some things, such as window's size may not change correctly, so you **should** change some information inside [main.lua](main.lua) file.
-* Window's size
-```lua
-conf.lua
-t.window.width = ... -- width
-t.window.height = ... -- height
 
-main.lua
-local screen_scale_x = ... -- width
-local screen_scale_y = ... -- height
-local _vpad_size = h / ... -- android's vpad size
+**Cathead Engine** is a 2D game engine and framework built on top of [LÖVE](https://love2d.org/) (Love2D). It provides a ready-to-use foundation for creating games in Lua with built-in physics, Spriter skeletal animation support, `.ini` and `.json` parsing, Discord Rich Presence integration, and more.
+
+Supported platforms: **Windows**, **macOS**, **Linux**, **Android**, and **iOS**.
+
+---
+
+## Features
+
+- **LÖVE 11.5 Core:** Fast 2D rendering, audio, input handling, and cross-platform support powered by LuaJIT.
+- **Physics & Collisions:** Custom physics solver and collision handling powered by HardonCollider (`HC`).
+- **Skeletal Animation:** Full support for **Spriter** animations (`Spriter.lua`).
+- **Data & Configuration:** Built-in parsers for `.json` (`dkjson`) and `.ini` (`LIP`) files, plus filesystem utilities (`lfs`).
+- **Discord Integration:** Optional Discord Rich Presence support via `discordRPC`.
+
+---
+
+## Quick Start
+
+### Option 1: Download a Pre-Built Release (Recommended)
+1. Go to the [Releases](https://github.com/Gern05/cathead-engine/releases) page and download the latest archive for your platform (e.g., `cathead-engine-v2.0.0-win64.zip`).
+2. Extract the archive into a folder.
+3. Place your project files inside the `data/` directory and launch `cathead-engine.exe`.
+
+### Option 2: Run from Source
+1. Download and install **[LÖVE 11.5](https://love2d.org/)**.
+2. Clone or download this repository.
+3. Run the engine from the repository root directory:
+   ```bash
+   love .
+   ```
+   *(On Windows, you can also drag and drop the repository folder onto `love.exe`.)*
+
+---
+
+## Building Cathead Engine on Windows
+
+To package **Cathead Engine** as a standalone Windows executable:
+
+### 1. Prerequisites
+- A copy of this **Cathead Engine** repository.
+- Official **[LÖVE 11.5](https://github.com/love2d/love/releases)** binaries for Windows (or build LÖVE from source following the [LÖVE Wiki build guide](https://love2d.org/wiki/Building_L%C3%96VE)).
+
+<a id="step-2"></a>
+### 2. Prepare the Engine Core Files
+Place the following core files and folders into a separate working directory:
+- [`modules/`](modules/) — Engine modules and third-party libraries
+- [`conf.lua`](conf.lua) — LÖVE configuration file
+- [`main.lua`](main.lua) — Main entry point and core engine logic
+- [`icon.ico`](icon.ico) — Application icon
+
+### 3. Configure Window & Scaling Settings
+You can edit [`conf.lua`](conf.lua) to adjust the window's width, height, title, and icon path. However, because the engine uses internal viewport scaling, you **must** also update the corresponding resolution variables inside [`main.lua`](main.lua):
+
+```lua
+-- conf.lua
+t.window.width = 1280  -- Window width
+t.window.height = 720  -- Window height
+
+-- main.lua
+local screen_scale_x = 1280  -- Internal horizontal scale
+local screen_scale_y = 720   -- Internal vertical scale
+local _vpad_size = h / ...   -- Virtual gamepad size (for Android)
 ```
-4) Rename your zip folder with everything inside into your desired project's name with ".love" format. You will have "project_name.love" file.
-5) To build .love file into executable file, follow the instructions on [Game_Distribution](https://love2d.org/wiki/Game_Distribution) Love2D wiki page. You will get "project_name.exe" file. That is your **executable Cathead Engine file**, that people will launch to start a program.
-## Setting up Cathead Engine
-If you launch base Cathead Engine file ( inside the same CE folder, where you put all files from [(2) Building CE on Windows](#step-2) ), you should get a window with nothing in it. 
+
+### 4. Create the `.love` Package
+1. Select `main.lua`, `conf.lua`, `modules/`, and `icon.ico` (do **not** pack the external `data/` folder inside if you want scripts and assets to remain editable).
+2. Compress them into a standard `.zip` archive (make sure the files are at the root of the archive, not inside a nested subfolder).
+3. Rename the archive from `project_name.zip` to `project_name.love`.
+
+### 5. Build the Executable (`.exe`)
+Follow the official [LÖVE Game Distribution](https://love2d.org/wiki/Game_Distribution) instructions to fuse your `.love` file with `love.exe`:
+
+```bat
+copy /b love.exe+project_name.love project_name.exe
+```
+
+This produces `project_name.exe`, which serves as your standalone **Cathead Engine** executable.
+
+---
+
+## Setting Up Your Project Environment
+
+If you launch the bare `project_name.exe` without a project directory, it will open an empty black window:
+
 ![Window Example](docs/window_example.png)
-To start working with your Cathead Engine build, you should have:
-* [data](data/) - data folder
-* [discord-rpc.dll](discord-rpc.dll) - discord RPC .dll file
+
+To run a game or start developing, make sure the following files and folders are located next to your executable:
+- [`data/`](data/) — Project directory containing your game scripts (`data/scripts/`), assets, and configuration
+- **Required LÖVE 11.5 runtime DLLs:** `love.dll`, `lua51.dll`, `SDL2.dll`, `OpenAL32.dll`, `mpg123.dll`, `msvcr120.dll`, and `msvcp120.dll`
+- [`discord-rpc.dll`](discord-rpc.dll) *(optional)* — Required only if Discord Rich Presence is enabled in your project
+
+---
+
+## License & Third-Party Libraries
+
+**Cathead Engine** is licensed under the **MIT License** — see the [`LICENSE`](LICENSE) file for details.
+
+This project uses the following open-source frameworks and libraries:
+- **[LÖVE](https://love2d.org/)** — zlib License
+- **[dkjson](http://dkolf.de/src/dkjson-lua.fsl/)** — MIT License
+- **[HardonCollider (HC)](https://github.com/vrld/HC)** — MIT License
+- **[LuaFileSystem (lfs)](https://github.com/lunarmodules/luafilesystem)** — MIT License
+- **[LIP (Lua INI Parser)](https://github.com/Dynodzzo/Lua_INI_Parser)** — MIT License
+- **[Spriter.lua](https://github.com/YoungNeeds/Spriter.lua)** — MIT License
+- **[discord-rpc](https://github.com/discord/discord-rpc)** — MIT License
