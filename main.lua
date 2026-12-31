@@ -9,7 +9,7 @@
 >															__/ |			 		<
 >														   |___/					<
 >														   			  				<
->	Created by Gern05. Assisted by Golubb, ElectroPea, & Lixer "Citrus" Projects.	<
+>	Created by Gern05. Assisted by Golubb, ElectroPea, & Flakerxdd.             	<
 >																					<
 ]]
 
