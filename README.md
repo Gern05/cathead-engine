@@ -1,3 +1,5 @@
+
+
 # Cathead Engine
 
 **Cathead Engine** is a 2D game engine and framework built on top of [LÖVE](https://love2d.org/) (Love2D). It provides a ready-to-use foundation for creating games in Lua with built-in physics, Spriter skeletal animation support, `.ini` and `.json` parsing, Discord Rich Presence integration, and more.
@@ -45,10 +47,10 @@ To package **Cathead Engine** as a standalone Windows executable:
 <a id="step-2"></a>
 ### 2. Prepare the Engine Core Files
 Place the following core files and folders into a separate working directory:
-- [`modules/`](modules/) — Engine modules and third-party libraries
-- [`conf.lua`](conf.lua) — LÖVE configuration file
-- [`main.lua`](main.lua) — Main entry point and core engine logic
-- [`icon.ico`](icon.ico) — Application icon
+- [`modules/`](modules/) - Engine modules and third-party libraries
+- [`conf.lua`](conf.lua) - LÖVE configuration file
+- [`main.lua`](main.lua) - Main entry point and core engine logic
+- [`icon.ico`](icon.ico) - Application icon
 
 ### 3. Configure Window & Scaling Settings
 You can edit [`conf.lua`](conf.lua) to adjust the window's width, height, title, and icon path. However, because the engine uses internal viewport scaling, you **must** also update the corresponding resolution variables inside [`main.lua`](main.lua):
@@ -84,24 +86,44 @@ This produces `project_name.exe`, which serves as your standalone **Cathead Engi
 
 If you launch the bare `project_name.exe` without a project directory, it will open an empty black window:
 
-![Window Example](docs/window_example.png)
+![Window Example](_docs/window_example.png)
 
 To run a game or start developing, make sure the following files and folders are located next to your executable:
-- [`data/`](data/) — Project directory containing your game scripts (`data/scripts/`), assets, and configuration
+- [`data/`](data/) - Project directory containing your game scripts (`data/scripts/`), assets, and configuration
 - **Required LÖVE 11.5 runtime DLLs:** `love.dll`, `lua51.dll`, `SDL2.dll`, `OpenAL32.dll`, `mpg123.dll`, `msvcr120.dll`, and `msvcp120.dll`
-- [`discord-rpc.dll`](discord-rpc.dll) *(optional)* — Required only if Discord Rich Presence is enabled in your project
+- [`discord-rpc.dll`](discord-rpc.dll) *(optional)* - Required only if Discord Rich Presence is enabled in your project
 
----
+You can create any files in relevant folders, as long as you understand, where they belong, but [`main.lua`](data/scripts/main.lua) should be in `data/scripts/` folder. 
+`main.lua`script is responsible for loading any further script, module or frame scripts.
+
+## Frames
+**Frames** (Frame) - standalone loadable screens for the application. They cannot be loaded on top of other frames.
+All frames are stored in the `data/scripts/` directory by default and must start with the `frame_` prefix.
+
+## Hooks functions
+The `LuaHook` function attaches a local hook function to an existing global function. Whenever the global function is called, all attached hooks run in order before the original function executes.
+
+With function hooking, you can easily connect code from separate files without editing the original function. Also, if any hook returns a value other than `nil`, the remaining hooks and the original function won't run, and the global function will immediately return that value.
+
+![Hooking Example](_docs/hooking_example.png)
+
+## Documentary
+Cathead Engine comes with its own PDF documentation [`Cathead Engine Documentary.pdf`](_docs/Cathead%20Engine%20Documentary.pdf). Right now it's only available in Russian, but an English version is on the way.
+It contains:
+* Content Library
+* Examples on every function usage
+* Blending modes for objects
+* All objects' types
 
 ## License & Third-Party Libraries
 
-**Cathead Engine** is licensed under the **MIT License** — see the [`LICENSE`](LICENSE) file for details.
+**Cathead Engine** is licensed under the **MIT License** - see the [`LICENSE`](LICENSE) file for details.
 
 This project uses the following open-source frameworks and libraries:
-- **[LÖVE](https://love2d.org/)** — zlib License
-- **[dkjson](http://dkolf.de/src/dkjson-lua.fsl/)** — MIT License
-- **[HardonCollider (HC)](https://github.com/vrld/HC)** — MIT License
-- **[LuaFileSystem (lfs)](https://github.com/lunarmodules/luafilesystem)** — MIT License
-- **[LIP (Lua INI Parser)](https://github.com/Dynodzzo/Lua_INI_Parser)** — MIT License
-- **[Spriter.lua](https://github.com/YoungNeeds/Spriter.lua)** — MIT License
-- **[discord-rpc](https://github.com/discord/discord-rpc)** — MIT License
+- **[LÖVE](https://love2d.org/)** - zlib License
+- **[dkjson](http://dkolf.de/src/dkjson-lua.fsl/)** - MIT License
+- **[HardonCollider (HC)](https://github.com/vrld/HC)** - MIT License
+- **[LuaFileSystem ffi (lfsffi)](https://github.com/sonoro1234/luafilesystem)** - MIT License
+- **[LIP (Lua INI Parser)](https://github.com/Dynodzzo/Lua_INI_Parser)** - MIT License
+- **[Spriter.lua](https://github.com/YoungNeeds/Spriter.lua)** - MIT License
+- **[discord-rpc](https://github.com/discord/discord-rpc)** - MIT License
