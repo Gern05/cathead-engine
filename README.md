@@ -3,7 +3,7 @@
 ## Building CE on Windows
 To build Cathead Engine project, install
 * Cathead Engine build
-* [LÖVE](https://github.com/love2d/love) build
+* [LÖVE](https://github.com/love2d/love) build (version 11.5)
 1) Download LÖVE source from official [LÖVE](https://github.com/love2d/love) link, build it, following the instructions on [Love2D Wiki](https://love2d.org/wiki/Building_L%C3%96VE).
 <a id="step-2"></a>
 2) Prepare files in the separate folder. You can download all files into the folder, or leave them in zip folder.
